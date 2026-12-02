@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>INFT Double Auction Exchange</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 30px auto; padding: 0 15px; color: #1e293b; }
+    h1 { color: #0f2c59; border-bottom: 2px solid #0f2c59; padding-bottom: 8px; }
+    .card { border: 1px solid #cbd5e1; padding: 15px; margin-bottom: 20px; background: #f8fafc; }
+    .grid { display: flex; gap: 20px; }
+    .col { flex: 1; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+    th { background: #0f2c59; color: #fff; }
+    button { padding: 8px 14px; cursor: pointer; font-weight: bold; }
+    .btn-primary { background: #0f2c59; color: #fff; border: none; }
+    .btn-clear { background: #166534; color: #fff; border: none; font-size: 15px; }
+    .btn-reset { background: #b91c1c; color: #fff; border: none; }
+    .result-banner { background: #dcfce7; border-left: 5px solid #166534; padding: 12px; margin-bottom: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>INFT Single-Stock Double Auction (1-Unit Orders)</h1>
+
+  {% if result %}
+  <div class="result-banner">
+    <strong>Last Auction Cleared!</strong> Final Mid-Price: <strong>${{ "%.2f"|format(result.clearing_price) }}</strong>
+    ({{ result.matched_units }} units matched)
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h3>Submit 1-Unit Order (Stock: INFT)</h3>
+    <form action="/order" method="POST">
+      <input type="text" name="trader" placeholder="Trader Name (e.g., Alice)" required>
+      <select name="side">
+        <option value="BUY">BUY (1 Unit)</option>
+        <option value="SELL">SELL (1 Unit)</option>
+      </select>
+      <input type="number" step="0.01" min="0.01" name="price" placeholder="Price ($)" required>
+      <button type="submit" class="btn-primary">Submit Order</button>
+    </form>
+  </div>
+
+  <div class="grid">
+    <div class="col">
+      <h3>Buyers (Sorted Highest First)</h3>
+      <table>
+        <thead><tr><th>Trader</th><th>Bid Price</th></tr></thead>
+        <tbody>
+          {% for b in buys %}
+          <tr><td>{{ b.trader }}</td><td>${{ "%.2f"|format(b.price) }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">No open buy orders</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="col">
+      <h3>Sellers (Sorted Lowest First)</h3>
+      <table>
+        <thead><tr><th>Trader</th><th>Ask Price</th></tr></thead>
+        <tbody>
+          {% for s in sells %}
+          <tr><td>{{ s.trader }}</td><td>${{ "%.2f"|format(s.price) }}</td></tr>
+          {% else %}
+          <tr><td colspan="2">No open sell orders</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; display: flex; gap: 10px;">
+    <form action="/clear" method="POST">
+      <button type="submit" class="btn-clear">Run Double Auction Clearing (Mid-Price)</button>
+    </form>
+    <form action="/reset" method="POST">
+      <button type="submit" class="btn-reset">Reset Market</button>
+    </form>
+  </div>
+</body>
+</html>
