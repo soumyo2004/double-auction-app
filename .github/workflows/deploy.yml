@@ -20,7 +20,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: 4. Run Automated Unit & Integration Tests (CI)
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: 5. Run Automated Security Scan (DevSecOps)
         run: bandit -r app.py
