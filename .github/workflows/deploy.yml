@@ -33,7 +33,7 @@ jobs:
         with:
           aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          region: ${{ secrets.AWS_REGION }}
+          region: us-east-1
           application_name: inft-double-auction
           environment_name: Inftdoubleauction-env
           version_label: build-${{ github.run_number }}
