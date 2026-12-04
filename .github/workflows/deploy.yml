@@ -27,14 +27,3 @@ jobs:
 
       - name: 6. Package Application Artifact
         run: zip -r deploy.zip app.py requirements.txt templates/
-
-      - name: 7. Deploy to AWS Elastic Beanstalk (CD)
-        uses: einaregilsson/beanstalk-deploy@v22
-        with:
-          aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          region: us-east-1
-          application_name: inft-double-auction
-          environment_name: Inftdoubleauction-env
-          version_label: build-${{ github.run_number }}
-          deployment_package: deploy.zip
