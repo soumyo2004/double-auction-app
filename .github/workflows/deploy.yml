@@ -36,5 +36,4 @@ jobs:
           region: us-east-1
           application_name: inft-double-auction
           environment_name: Inftdoubleauction-env
-          version_label: build-${{ github.run_number }}
-          deployment_package: deploy.zip
+          version_label: 12345
